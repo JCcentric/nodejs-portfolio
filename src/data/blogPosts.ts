@@ -1,4 +1,13 @@
-import exampleArticle from '@/content/blog/this-is-an-example-blog-post-title.md?raw';
+import { calculateReadingTime } from '@/utils/calculateReadingTime';
+
+const markdownFiles = import.meta.glob<string>(
+    '../content/blog/*.md',
+    {
+        query: '?raw',
+        import: 'default',
+        eager: true
+    }
+);
 
 export interface BlogPost {
     id: number;
@@ -13,17 +22,35 @@ export interface BlogPost {
     readingTime: number;
 }
 
-export const blogPosts: BlogPost[] = [
+type BlogPostMetadata = Omit<BlogPost, 'content' | 'readingTime'>;
+
+const blogMetadata: BlogPostMetadata[] = [
     {
         id: 1,
-        title: "Centralized blog post title for testing",
-        slug: "this-is-an-example-blog-post-title",
-        picture: '/images/blog/AIBrain.jpeg',
-        pictureAlt: 'Picture of an AI Brain',
-        content: exampleArticle,
-        description: "This is just a test for a blog article page. The content here is placeholder text to demonstrate the layout and styling of a blog article within the application. You can replace this with actual content as needed.",
+        title: "From the Kitchen to the Keyboard: My Journey into Software Engineering",
+        slug: "from-kitchen-to-keyboard",
+        picture: '/images/blog/CodingLaptop.jpeg',
+        pictureAlt: 'Laptop with code on the screen and a cup of coffee next to it on a table',
+        description: "From culinary school to six years of military service and now software engineering. Follow my unconventional career journey, rediscovery of passion, and determination to build a future in software development.",
         author: "Jared Gilbert",
-        publishedAt: "2026-12-16",
-        readingTime: 5
+        publishedAt: "2026-12-16"
     }
 ];
+
+export const blogPosts: BlogPost[] = blogMetadata.map((post) => {
+    const filePath = `../content/blog/${post.slug}.md`;
+
+    const content = markdownFiles[filePath];
+
+    if (content === undefined) {
+        throw new Error(
+            `Markdown file not found for blog post: ${post.slug}`
+        );
+    }
+
+    return {
+        ...post,
+        content,
+        readingTime: calculateReadingTime(content)
+    };
+});

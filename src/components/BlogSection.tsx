@@ -63,10 +63,10 @@ const BlogSection: React.FC = () => {
                                     <div className='absolute inset-0 opacity-0 group-hover:opacity-10 bg-gradient-to-br from-white via-white/20 to-transparent transition-all duration-500'></div>
 
                                     {/* Blog post title */}
-                                    <h3 className='text-2xl font-bold italic mb-3 group-hover:text-white transition-colors'>{post.title}</h3>
+                                    <h3 className='text-2xl font-bold italic mb-4 group-hover:text-white transition-colors'>{post.title}</h3>
 
                                     {/* Blog post image */}
-                                    <div className='relative w-full aspect-video overflow-hidden rounded-lg mb-4'>
+                                    <div className='relative w-full aspect-video overflow-hidden rounded-lg mb-6'>
                                         <img
                                             src={post.picture}
                                             alt={post.pictureAlt}
@@ -76,7 +76,7 @@ const BlogSection: React.FC = () => {
                                     </div>
 
                                     {/* Blog post description */}
-                                    <p className='text-white/70 mb-6 group-hover:text-white/90 transition-colors line-clamp-3'>{post.description}</p>
+                                    <p className='text-white/70 mb-6 group-hover:text-white/90 transition-colors line-clamp-4'>{post.description}</p>
 
                                     {/* View Blog Post link */}
                                     <Link

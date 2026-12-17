@@ -67,7 +67,27 @@ const BlogArticle: React.FC = () => {
             </div>
 
             {/* Article content */}
-            <div className='prose prose-invert max-w-none'>
+            <div className='
+                prose
+                prose-zinc
+                prose-invert
+                prose-lg
+                max-w-none
+                prose-headings:text-white
+                prose-p:text-white/80
+                prose-a:text-blue-400
+                prose-img:rounded-xl
+                prose-pre:rounded-xl
+                prose-pre:border
+                prose-pre:border-white/20
+                prose-pre:bg-dark-100
+                prose-pre:overflow-x-auto
+                prose-blockquote:text-zinc-400
+                prose-blockquote:italic
+                prose-blockquote:font-normal
+                prose-blockquote:border-white/20
+                [&_blockquote_p]:!text-zinc-400'
+            >
                 <ReactMarkdown remarkPlugins={[remarkGfm]}>
                     {post.content}
                 </ReactMarkdown>
