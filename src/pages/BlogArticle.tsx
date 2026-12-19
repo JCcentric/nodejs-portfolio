@@ -22,6 +22,7 @@ const BlogArticle: React.FC = () => {
 
   return (
     <main className='min-h-screen py-20 px-4'>
+        
         <article className='max-w-4xl mx-auto'>
             
             {/* Back to Blog Posts */}

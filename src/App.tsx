@@ -8,6 +8,7 @@ import Index from "./pages/Index";
 import NotFound from "./pages/NotFound";
 import BlogArticle from "./pages/BlogArticle";
 import ScrollToTop from './components/ScrollToTop';
+import SEO from './components/SEO';
 
 const queryClient = new QueryClient();
 
@@ -18,6 +19,7 @@ const App = () => (
       <Sonner />
       <BrowserRouter>
         <ScrollToTop />
+        <SEO />
         <Routes>
           <Route path="/" element={<Index />} />
           <Route path='/blog/:slug' element={<BlogArticle />} />
