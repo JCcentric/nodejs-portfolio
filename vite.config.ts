@@ -12,6 +12,7 @@ export default defineConfig(({ mode }) => ({
   },
   plugins: [
     react(),
+    articleSeo(),
     mode === 'development' &&
     componentTagger(),
   ].filter(Boolean),
